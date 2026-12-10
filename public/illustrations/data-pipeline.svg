@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" fill="none">
+  <defs>
+    <linearGradient id="panel" x1="120" y1="170" x2="785" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1E1B4B" stop-opacity=".92"/>
+      <stop offset="1" stop-color="#111827" stop-opacity=".94"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="130" y1="0" x2="720" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#818CF8"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#818CF8"/>
+      <stop offset="1" stop-color="#C084FC"/>
+    </linearGradient>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <path id="flow" d="M274 310C325 310 328 310 372 310H527C575 310 577 310 626 310"/>
+  </defs>
+
+  <ellipse cx="451" cy="535" rx="340" ry="38" fill="#6366F1" opacity=".14" filter="url(#softGlow)"/>
+  <circle cx="451" cy="310" r="205" fill="#6366F1" opacity=".08" filter="url(#softGlow)"/>
+
+  <rect x="76" y="160" width="226" height="304" rx="28" fill="url(#panel)" stroke="#6366F1" stroke-opacity=".38" stroke-width="2"/>
+  <rect x="337" y="160" width="226" height="304" rx="28" fill="url(#panel)" stroke="#818CF8" stroke-opacity=".4" stroke-width="2"/>
+  <rect x="598" y="160" width="226" height="304" rx="28" fill="url(#panel)" stroke="#A78BFA" stroke-opacity=".42" stroke-width="2"/>
+
+  <path d="M302 310H337M563 310H598" stroke="url(#cyan)" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+  <path d="M302 310H337M563 310H598" stroke="url(#cyan)" stroke-width="12" stroke-linecap="round" opacity=".16" filter="url(#glow)"/>
+
+  <g stroke="#67E8F9" stroke-width="4">
+    <ellipse cx="189" cy="258" rx="57" ry="19" fill="#164E63"/>
+    <path d="M132 258v91c0 11 26 20 57 20s57-9 57-20v-91" fill="#0E7490" fill-opacity=".72"/>
+    <path d="M132 289c0 11 26 20 57 20s57-9 57-20M132 319c0 11 26 20 57 20s57-9 57-20" opacity=".85"/>
+    <ellipse cx="189" cy="258" rx="57" ry="19"/>
+  </g>
+  <circle cx="189" cy="258" r="7" fill="#CFFAFE" filter="url(#glow)"/>
+
+  <g>
+    <rect x="373" y="237" width="154" height="114" rx="18" fill="#312E81" fill-opacity=".65" stroke="#A5B4FC" stroke-opacity=".72" stroke-width="2"/>
+    <path d="M396 263h42M396 287h78M396 311h61M396 335h91" stroke="#C7D2FE" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+    <circle cx="497" cy="263" r="5" fill="#22D3EE"/>
+    <circle cx="489" cy="287" r="5" fill="#A78BFA"/>
+    <circle cx="477" cy="311" r="5" fill="#22D3EE"/>
+  </g>
+
+  <g>
+    <rect x="632" y="221" width="158" height="143" rx="16" fill="#1E1B4B" stroke="#A5B4FC" stroke-opacity=".68" stroke-width="2"/>
+    <path d="M653 340V243h116v97" stroke="#A5B4FC" stroke-opacity=".65" stroke-width="2"/>
+    <path d="M665 325v-23h18v23M696 325v-43h18v43M727 325v-61h18v61" fill="url(#violet)" opacity=".92">
+      <animate attributeName="opacity" values=".65;1;.65" dur="2.4s" repeatCount="indefinite"/>
+    </path>
+    <path d="M661 341h99" stroke="#C4B5FD" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="665" cy="259" r="4" fill="#22D3EE"/>
+    <circle cx="679" cy="259" r="4" fill="#818CF8"/>
+  </g>
+
+  <text x="189" y="405" fill="#E0F2FE" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="2" text-anchor="middle">DATA SOURCES</text>
+  <text x="189" y="433" fill="#94A3B8" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">APIs · SQL · files</text>
+  <text x="450" y="405" fill="#E0E7FF" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="2" text-anchor="middle">TRANSFORM</text>
+  <text x="450" y="433" fill="#94A3B8" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">clean · model · load</text>
+  <text x="711" y="405" fill="#EDE9FE" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="2" text-anchor="middle">ANALYTICS</text>
+  <text x="711" y="433" fill="#94A3B8" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">dashboards · insights</text>
+
+  <circle r="7" fill="#67E8F9" filter="url(#glow)">
+    <animateMotion dur="2.8s" repeatCount="indefinite">
+      <mpath href="#flow"/>
+    </animateMotion>
+  </circle>
+  <circle r="5" fill="#C4B5FD" filter="url(#glow)">
+    <animateMotion dur="2.8s" begin="-.95s" repeatCount="indefinite">
+      <mpath href="#flow"/>
+    </animateMotion>
+  </circle>
+  <circle r="4" fill="#22D3EE" filter="url(#glow)">
+    <animateMotion dur="2.8s" begin="-1.9s" repeatCount="indefinite">
+      <mpath href="#flow"/>
+    </animateMotion>
+  </circle>
+</svg>

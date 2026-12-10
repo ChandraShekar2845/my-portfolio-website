@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import { ExternalLink, ArrowRight } from 'lucide-react';
 
@@ -29,6 +28,8 @@ const CardProject = ({ Img, Title, Description, Link: ProjectLink, id, className
           src={Img}
           alt={Title}
           className="absolute top-0 left-0 w-full h-full object-cover rounded-t-lg"
+          loading="lazy"
+          decoding="async"
         />
       </div>
       

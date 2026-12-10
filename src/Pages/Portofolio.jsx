@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useCallback } from "react";
-// Import the static projects data from ProjectDetail
-import { PROJECTS_DATA } from "../components/ProjectDetail";
+import { PROJECTS_DATA } from "../data/projects";
+import { CERTIFICATES, EXPERIENCES, TECH_STACK } from "../data/portfolio";
 import PropTypes from "prop-types";
 import SwipeableViews from "react-swipeable-views";
 import { useTheme } from "@mui/material/styles";
@@ -15,7 +15,7 @@ import AOS from "aos";
 import "aos/dist/aos.css";
 import Certificate from "../components/Certificate";
 import { Code, Award, Boxes, Briefcase } from "lucide-react";
-import { getExperienceDuration } from "../experience";
+import { getExperienceDuration } from "../utils/experienceDuration";
 
 // Separate ShowMore/ShowLess button component
 const ToggleButton = ({ onClick, isShowingMore }) => (
@@ -101,51 +101,6 @@ function a11yProps(index) {
   };
 }
 
-const techStacks = [
-  { icon: "python.svg", language: "Python" },
-  { icon: "sql.svg", language: "My sql"},
-  { icon: "numpy.svg", language: "NumPy" },
-  { icon: "pandas.svg", language: "Pandas" },
-  { icon: "git.svg", language: "Git" },
-  { icon: "github.svg", language: "Github" },
-  { icon: "mongo.svg", language: "Mongodb" },
-  { icon: "spark.svg", language: "Spark" },
-  { icon: "airflow.svg", language: "Airflow" },
-  { icon: "kafka.svg", language: "Kafka" },
-  { icon: "snowflake.svg", language: "SnowFlake" },
-  { icon: "docker.svg", language: "Docker" },
-  { icon: "kubernetes.svg", language: "Kubernetes" },
-  { icon: "hadoop.svg", language: "Hadoop" },
-  { icon: "aws.svg", language: "AWS" },
-  { icon: "azure.svg", language: "Azure" },
-  { icon: "vscode.svg", language: "VSCode" },
-];
-
-const experiences = [
-  {
-    company: "Sparta Global",
-    logo: "/Sparta Global logo.svg",
-    role: "Data Engineer",
-    employmentType: "Full-time",
-    dateRange: "Dec 2025 - Present",
-    location: "Hyderabad, Telangana, India · Hybrid",
-    client: {
-      name: "HSBC",
-      logo: "/HSBC logo.svg",
-    },
-    current: true,
-  },
-  {
-    company: "Rubixe - AI Solutions Company",
-    logo: "/logos/rubixe.webp",
-    role: "Data Engineer - Intern",
-    employmentType: "Internship",
-    dateRange: "Jan 2025 - Jun 2025",
-    duration: "6 mos",
-    location: "Bengaluru, Karnataka, India · On-site",
-  },
-];
-
 export default function FullWidthTabs() {
   const theme = useTheme();
   const [value, setValue] = useState(0);
@@ -167,35 +122,10 @@ export default function FullWidthTabs() {
 
   const fetchData = useCallback(async () => {
     try {
-      // Use the static PROJECTS_DATA instead of fetching from Firebase
       setProjects(PROJECTS_DATA);
-      
-      // For certificates, you can either:
-      // 1. Create a static array similar to PROJECTS_DATA, or
-      // 2. Keep the existing Firebase fetch for certificates only
-      // Option 1: Use static certificates data
-      const staticCertificates = [
-        {
-          Img: "/Nasscomm Certificate.jpg"
-        },
-        {
-          Img: "/Coursera Ceritificate.jpg"
-        },
-        {
-          Img: "/Artificial Intelligence.jpg"
-        },
-        {
-          Img: "/IABAC Certificate.jpg"
-        },
-        
-        // Add more certificates as needed
-      ];
-      
-      setCertificates(staticCertificates);
-      
-      // Store in localStorage (optional, but keeps compatibility with ProjectDetail.jsx)
+      setCertificates(CERTIFICATES);
       localStorage.setItem("projects", JSON.stringify(PROJECTS_DATA));
-      localStorage.setItem("certificates", JSON.stringify(staticCertificates));
+      localStorage.setItem("certificates", JSON.stringify(CERTIFICATES));
     } catch (error) {
       console.error("Error setting up data:", error);
     }
@@ -400,9 +330,9 @@ export default function FullWidthTabs() {
           <TabPanel value={value} index={2} dir={theme.direction}>
             <div className="container mx-auto flex justify-center items-center overflow-hidden pb-[5%]">
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 lg:gap-8 gap-5">
-                {techStacks.map((stack, index) => (
+                {TECH_STACK.map((stack, index) => (
                   <div
-                    key={index}
+                    key={stack.language}
                     data-aos={index % 3 === 0 ? "fade-up-right" : index % 3 === 1 ? "fade-up" : "fade-up-left"}
                     data-aos-duration={index % 3 === 0 ? "1000" : index % 3 === 1 ? "2200" : "2000"}
                   >
@@ -417,7 +347,7 @@ export default function FullWidthTabs() {
               <section className="rounded-2xl border border-white/10 bg-gray-900/50 px-5 py-6 sm:px-8">
                 <h3 className="mb-6 text-2xl font-semibold text-white">Experience</h3>
                 <div>
-                  {experiences.map((experience, index) => (
+                  {EXPERIENCES.map((experience, index) => (
                     <React.Fragment key={experience.company}>
                       <article className="flex gap-4 py-5 first:pt-0 last:pb-0">
                         <div
@@ -464,7 +394,7 @@ export default function FullWidthTabs() {
                           )}
                         </div>
                       </article>
-                      {index < experiences.length - 1 && <hr className="border-white/10" />}
+                      {index < EXPERIENCES.length - 1 && <hr className="border-white/10" />}
                     </React.Fragment>
                   ))}
                 </div>

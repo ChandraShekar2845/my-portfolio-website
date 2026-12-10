@@ -1,6 +1,6 @@
 import React, { useEffect, memo, useMemo } from "react"
 import { FileText, Code, Award, Globe, ArrowUpRight, Sparkles, UserCheck } from "lucide-react"
-import { getExperienceDuration } from "../experience";
+import { getExperienceDuration } from "../utils/experienceDuration";
 import AOS from 'aos'
 import 'aos/dist/aos.css'
 
@@ -22,7 +22,7 @@ const Header = memo(() => (
       data-aos-duration="800"
     >
       <Sparkles className="w-5 h-5 text-purple-400" />
-      Building reliable data pipelines that turn chaos into clarity
+      Building data pipelines and analytics that turn complex data into actionable insights
       <Sparkles className="w-5 h-5 text-purple-400" />
     </p>
   </div>
@@ -69,7 +69,7 @@ const ProfileImage = memo(() => (
   </div>
 ));
 
-const StatCard = memo(({ icon: Icon, color, value, label, description, animation }) => (
+const StatCard = memo(({ icon: Icon, color, value, unit, label, description, animation }) => (
   <div data-aos={animation} data-aos-duration={1300} className="relative group">
     <div className="relative z-10 bg-gray-900/50 backdrop-blur-lg rounded-2xl p-6 border border-white/10 overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-2xl h-full flex flex-col justify-between">
       <div className={`absolute -z-10 inset-0 bg-gradient-to-br ${color} opacity-10 group-hover:opacity-20 transition-opacity duration-300`}></div>
@@ -78,14 +78,15 @@ const StatCard = memo(({ icon: Icon, color, value, label, description, animation
         <div className="w-16 h-16 rounded-full flex items-center justify-center bg-white/10 transition-transform group-hover:rotate-6">
           <Icon className="w-8 h-8 text-white" />
         </div>
-        <span 
-          className="text-4xl font-bold text-white"
+        <div
+          className="text-right"
           data-aos="fade-up-left"
           data-aos-duration="1500"
           data-aos-anchor-placement="top-bottom"
         >
-          {value}
-        </span>
+          <div className="text-4xl font-bold text-white">{value}</div>
+          {unit && <div className="mt-1 text-xs font-medium text-gray-400">{unit}</div>}
+        </div>
       </div>
 
       <div>
@@ -175,6 +176,7 @@ const AboutPage = () => {
       icon: Globe,
       color: "from-[#6366f1] to-[#a855f7]",
       value: YearExperience,
+      unit: "years",
       label: "Experience",
       description: "Continuous learning journey",
       animation: "fade-left",
@@ -224,15 +226,15 @@ const AboutPage = () => {
               data-aos="fade-right"
               data-aos-duration="1500"
             >
-              I'm a Data Engineer at Sparta Global with experience in data engineering and analytics projects within the banking domain. My work has involved building data pipelines, implementing data integration and transformation processes, and developing end-to-end Power BI reports to transform complex data into meaningful business insights. 
-              My technical expertise includes Microsoft Azure services such as Azure Data Factory, Azure Databricks, Azure Functions, and Azure Synapse Analytics, along with PySpark and SQL for data processing, transformation, and analysis. On the analytics side, I have experience in developing interactive Power BI dashboards, data modelling, creating DAX measures, designing reports, and translating business requirements into meaningful visual insights. I also have experience in report validation, data analysis, and presenting key metrics to support informed business decisions.
+              At Sparta Global, I contribute to data engineering and analytics work for HSBC in the banking domain. I build data pipelines, develop data integration and transformation workflows, and create Power BI reports that turn complex data into clear, actionable insights. My toolkit includes Azure Data Factory, Azure Databricks, Azure Functions, Azure Synapse Analytics, PySpark, SQL, and Power BI.
             </p>
             <p 
               className="text-base sm:text-lg lg:text-xl text-gray-400 leading-relaxed text-justify pb-4 sm:pb-0"
               data-aos="fade-right"
               data-aos-duration="1500"
             >
-              I enjoy working across the data engineering and analytics lifecycle, from building reliable data pipelines to developing insightful dashboards and reporting solutions. I'm passionate about continuously expanding my knowledge of cloud technologies, data engineering, business intelligence, and analytics.     </p>
+              I enjoy working across the data and analytics lifecycle, from data ingestion and transformation to modelling, reporting, and insight delivery. I also use Python, Git, GitHub, and Figma, and continue to develop my expertise across the Azure Data Platform and business intelligence.
+            </p>
 
             <div className="flex flex-col lg:flex-row items-center lg:items-start gap-4 lg:gap-4 lg:px-0 w-full">
               <div className="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">

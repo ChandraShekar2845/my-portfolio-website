@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useCallback, memo } from "react"
 import { Github, Linkedin, Mail, ExternalLink, Instagram, Sparkles } from "lucide-react"
-import { DotLottieReact } from '@lottiefiles/dotlottie-react'
 import AOS from 'aos'
 import 'aos/dist/aos.css'
 
@@ -27,10 +26,10 @@ const MainTitle = memo(() => (
         </span>
       </span>
       <br />
-      <span className="relative inline-block mt-2">
+      <span className="relative mt-2 block">
         <span className="absolute -inset-2 bg-gradient-to-r from-[#6366f1] to-[#a855f7] blur-2xl opacity-20"></span>
-        <span className="relative bg-gradient-to-r from-[#6366f1] to-[#a855f7] bg-clip-text text-transparent">
-          Engineer
+        <span className="relative block text-4xl sm:text-5xl md:text-5xl lg:text-5xl xl:text-6xl 2xl:text-7xl leading-[1.2] bg-gradient-to-r from-[#6366f1] to-[#a855f7] bg-clip-text text-transparent">
+          Engineer &amp; Analytics
         </span>
       </span>
     </h1>
@@ -75,8 +74,15 @@ const SocialLink = memo(({ icon: Icon, link }) => (
 const TYPING_SPEED = 100;
 const ERASING_SPEED = 50;
 const PAUSE_DURATION = 2000;
-const WORDS = ["Data Ingestion", "Data Processing & Transformation","Data Storage & Management"];
-const TECH_STACK = ["Python", "SQL", "Numpy", "Pandas", "Git", "Github", "Bigdata","Spark","Airflow", "Kafka", "Snowflake", "Docker", "Kubernetes","Hadoop", "AWS", "Azure", "JyputerNotebook"];
+const WORDS = [
+  "Data Pipelines",
+  "ETL & Data Integration",
+  "Cloud Data Solutions",
+  "Power BI Analytics",
+  "Business Intelligence",
+  "Actionable Business Insights",
+];
+const TECH_STACK = ["Databricks", "PySpark", "SQL", "Power BI", "Figma", "Git", "GitHub", "Python", "Azure Data Platform"];
 const SOCIAL_LINKS = [
   { icon: Github, link: "https://github.com/ChandraShekar2845/" },
   { icon: Linkedin, link: "https://www.linkedin.com/in/chandrashekar-kasireddy/" }
@@ -138,23 +144,6 @@ const Home = () => {
     return () => clearTimeout(timeout);
   }, [handleTyping]);
 
-  // Lottie configuration
-  const lottieOptions = {
-    src: "https://lottie.host/58753882-bb6a-49f5-a2c0-950eda1e135a/NLbpVqGegK.lottie",
-    loop: true,
-    autoplay: true,
-    rendererSettings: {
-      preserveAspectRatio: 'xMidYMid slice',
-      progressiveLoad: true,
-    },
-    style: { width: "100%", height: "100%" },
-    className: `w-full h-full transition-all duration-500 ${
-      isHovering 
-        ? "scale-[180%] sm:scale-[160%] md:scale-[150%] lg:scale-[145%] rotate-2" 
-        : "scale-[175%] sm:scale-[155%] md:scale-[145%] lg:scale-[140%]"
-    }`
-  };
-
   return (
     <div className="min-h-screen bg-[#030014] overflow-hidden" id="Home">
       <div className={`relative z-10 transition-all duration-1000 ${isLoaded ? "opacity-100" : "opacity-0"}`}>
@@ -180,7 +169,7 @@ const Home = () => {
                 <p className="text-base md:text-lg text-gray-400 max-w-xl leading-relaxed font-light"
                   data-aos="fade-up"
                   data-aos-delay="1000">
-                  Welcome! Explore data, insights, and innovation. We're here to help you unlock the power of information.
+                  I build scalable data pipelines and Power BI analytics solutions using Azure Databricks, PySpark, and SQL to turn complex data into actionable business insights.
                 </p>
 
                 {/* Tech Stack */}
@@ -220,7 +209,11 @@ const Home = () => {
                 <div className={`relative z-10 w-full opacity-90 transform transition-transform duration-500 ${
                   isHovering ? "scale-105" : "scale-100"
                 }`}>
-                  <DotLottieReact {...lottieOptions} />
+                  <img
+                    src="/illustrations/data-pipeline.svg"
+                    alt="Animated data pipeline from data sources through transformation to analytics"
+                    className="w-full h-auto object-contain scale-110 md:scale-125 transition-transform duration-500"
+                  />
                 </div>
 
                 <div className={`absolute inset-0 pointer-events-none transition-all duration-700 ${
