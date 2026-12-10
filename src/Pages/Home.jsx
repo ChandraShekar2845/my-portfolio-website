@@ -200,7 +200,7 @@ const Home = () => {
               onMouseLeave={() => setIsHovering(false)}
               data-aos="fade-left"
               data-aos-delay="600">
-              <div className="relative w-full opacity-90">
+              <div className="relative w-[85%] max-w-[520px] mx-auto opacity-90">
                 <div className={`absolute inset-0 bg-gradient-to-r from-[#6366f1]/10 to-[#a855f7]/10 rounded-3xl blur-3xl transition-all duration-700 ease-in-out ${
                   isHovering ? "opacity-50 scale-105" : "opacity-20 scale-100"
                 }`}>
@@ -212,7 +212,7 @@ const Home = () => {
                   <img
                     src="/illustrations/data-pipeline.svg"
                     alt="Animated data pipeline from data sources through transformation to analytics"
-                    className="w-full h-auto object-contain scale-110 md:scale-125 transition-transform duration-500"
+                    className="w-full h-auto object-contain transition-transform duration-500"
                   />
                 </div>
 
