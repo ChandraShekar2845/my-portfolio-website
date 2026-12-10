@@ -1,5 +1,6 @@
 import React, { useEffect, memo, useMemo } from "react"
 import { FileText, Code, Award, Globe, ArrowUpRight, Sparkles, UserCheck } from "lucide-react"
+import { getExperienceDuration } from "../experience";
 import AOS from 'aos'
 import 'aos/dist/aos.css'
 
@@ -118,14 +119,8 @@ const AboutPage = () => {
     const storedProjects = JSON.parse(localStorage.getItem("projects") || "[]");
     const storedCertificates = JSON.parse(localStorage.getItem("certificates") || "[]");
     
-    const startDate = new Date(2025, 11, 1);
-    const today = new Date();
-    let totalMonths = (today.getFullYear() - startDate.getFullYear()) * 12 +
-      today.getMonth() - startDate.getMonth();
-    if (today.getDate() < startDate.getDate()) {
-      totalMonths -= 1;
-    }
-    const experience = `${Math.floor(totalMonths / 12)}.${totalMonths % 12}`;
+    const { years, months } = getExperienceDuration();
+    const experience = `${years}.${months}`;
 
     return {
       totalProjects: storedProjects.length,

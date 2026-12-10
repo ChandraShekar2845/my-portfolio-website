@@ -14,7 +14,8 @@ import TechStackIcon from "../components/TechStackIcon";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import Certificate from "../components/Certificate";
-import { Code, Award, Boxes } from "lucide-react";
+import { Code, Award, Boxes, Briefcase } from "lucide-react";
+import { getExperienceDuration } from "../experience";
 
 // Separate ShowMore/ShowLess button component
 const ToggleButton = ({ onClick, isShowingMore }) => (
@@ -80,7 +81,7 @@ function TabPanel({ children, value, index, ...other }) {
     >
       {value === index && (
         <Box sx={{ p: { xs: 1, sm: 3 } }}>
-          <Typography>{children}</Typography>
+          <Typography component="div">{children}</Typography>
         </Box>
       )}
     </div>
@@ -120,6 +121,31 @@ const techStacks = [
   { icon: "vscode.svg", language: "VSCode" },
 ];
 
+const experiences = [
+  {
+    company: "Sparta Global",
+    logo: "/Sparta Global logo.svg",
+    role: "Data Engineer",
+    employmentType: "Full-time",
+    dateRange: "Dec 2025 - Present",
+    location: "Hyderabad, Telangana, India · Hybrid",
+    client: {
+      name: "HSBC",
+      logo: "/HSBC logo.svg",
+    },
+    current: true,
+  },
+  {
+    company: "Rubixe - AI Solutions Company",
+    logo: "/logos/rubixe.webp",
+    role: "Data Engineer - Intern",
+    employmentType: "Internship",
+    dateRange: "Jan 2025 - Jun 2025",
+    duration: "6 mos",
+    location: "Bengaluru, Karnataka, India · On-site",
+  },
+];
+
 export default function FullWidthTabs() {
   const theme = useTheme();
   const [value, setValue] = useState(0);
@@ -129,6 +155,8 @@ export default function FullWidthTabs() {
   const [showAllCertificates, setShowAllCertificates] = useState(false);
   const isMobile = window.innerWidth < 768;
   const initialItems = isMobile ? 4 : 6;
+  const { years, months } = getExperienceDuration();
+  const currentExperienceDuration = `${years} yr${years === 1 ? "" : "s"} ${months} mo${months === 1 ? "" : "s"}`;
 
   useEffect(() => {
     // Initialize AOS once
@@ -298,6 +326,11 @@ export default function FullWidthTabs() {
               label="Tech Stack"
               {...a11yProps(2)}
             />
+            <Tab
+              icon={<Briefcase className="mb-2 w-5 h-5 transition-all duration-300" />}
+              label="Experience"
+              {...a11yProps(3)}
+            />
           </Tabs>
         </AppBar>
 
@@ -377,6 +410,65 @@ export default function FullWidthTabs() {
                   </div>
                 ))}
               </div>
+            </div>
+          </TabPanel>
+          <TabPanel value={value} index={3} dir={theme.direction}>
+            <div className="container mx-auto overflow-hidden pb-[5%]">
+              <section className="rounded-2xl border border-white/10 bg-gray-900/50 px-5 py-6 sm:px-8">
+                <h3 className="mb-6 text-2xl font-semibold text-white">Experience</h3>
+                <div>
+                  {experiences.map((experience, index) => (
+                    <React.Fragment key={experience.company}>
+                      <article className="flex gap-4 py-5 first:pt-0 last:pb-0">
+                        <div
+                          className="mt-1 flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-black p-1"
+                        >
+                          <img
+                            src={experience.logo}
+                            alt={`${experience.company} logo`}
+                            className="max-h-full max-w-full object-contain"
+                          />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
+                            <div>
+                              <h4 className="text-lg font-semibold text-white">{experience.role}</h4>
+                              <p className="text-sm text-slate-300">
+                                {experience.company} · {experience.employmentType}
+                              </p>
+                            </div>
+                            {experience.current && (
+                              <span className="rounded-md bg-cyan-400/15 px-2 py-1 text-xs font-medium text-cyan-200">
+                                Present
+                              </span>
+                            )}
+                          </div>
+                          <p className="mt-1 text-sm text-slate-400">
+                            {experience.dateRange} · {experience.current ? currentExperienceDuration : experience.duration}
+                          </p>
+                          <p className="mt-1 text-sm text-slate-400">{experience.location}</p>
+                          {experience.client && (
+                            <div className="mt-3 flex items-center gap-3">
+                              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-white p-1">
+                                <img
+                                  src={experience.client.logo}
+                                  alt={`${experience.client.name} logo`}
+                                  className="h-full w-full object-contain"
+                                />
+                              </div>
+                              <div>
+                                <p className="text-xs text-slate-500">Client</p>
+                                <p className="text-sm font-medium text-slate-200">{experience.client.name}</p>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      </article>
+                      {index < experiences.length - 1 && <hr className="border-white/10" />}
+                    </React.Fragment>
+                  ))}
+                </div>
+              </section>
             </div>
           </TabPanel>
         </SwipeableViews>
