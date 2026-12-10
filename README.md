@@ -71,6 +71,7 @@ Other useful commands:
 | [`public/images/projects/`](./public/images/projects/) | Project architecture diagrams. Current diagrams use WebP to reduce download size. |
 | [`public/images/certificates/`](./public/images/certificates/) | Certificate images displayed in the Certificates tab. |
 | [`public/images/companies/`](./public/images/companies/) | Company and client logos used by the Experience section. |
+| [`public/images/portfolio-preview.png`](./public/images/portfolio-preview.png) | 1200×630 social-sharing thumbnail used when the portfolio URL is shared. |
 | [`public/icons/technologies/`](./public/icons/technologies/) | Technology logos used by the Tech Stack tiles. |
 | [`public/illustrations/`](./public/illustrations/) | The animated data-pipeline illustration, also used as the site icon. |
 | [`public/google69971c601d2409b3.html`](./public/google69971c601d2409b3.html) | Google site-verification file. Keep this at the `public/` root so its verification URL does not change. |
@@ -158,7 +159,7 @@ The current role's displayed duration is calculated dynamically. Keep its start 
 - Page composition and route paths: [`src/app/App.jsx`](./src/app/App.jsx).
 - Contact form and its content: [`src/Pages/Contact.jsx`](./src/Pages/Contact.jsx).
 - Social destinations: [`src/components/SocialLinks.jsx`](./src/components/SocialLinks.jsx) and, for the hero social buttons, [`src/Pages/Home.jsx`](./src/Pages/Home.jsx).
-- Browser title, SEO/social sharing text, and favicon: [`index.html`](./index.html).
+- Browser title, SEO/social sharing text, social preview image, and favicon: [`index.html`](./index.html) and [`public/images/portfolio-preview.png`](./public/images/portfolio-preview.png).
 
 ## Asset path rules
 
