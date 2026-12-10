@@ -118,7 +118,7 @@ const AboutPage = () => {
     const storedProjects = JSON.parse(localStorage.getItem("projects") || "[]");
     const storedCertificates = JSON.parse(localStorage.getItem("certificates") || "[]");
     
-    const startDate = new Date(2025, 11, 22);
+    const startDate = new Date(2025, 11, 10);
     const today = new Date();
     let totalMonths = (today.getFullYear() - startDate.getFullYear()) * 12 +
       today.getMonth() - startDate.getMonth();
@@ -180,7 +180,7 @@ const AboutPage = () => {
       icon: Globe,
       color: "from-[#6366f1] to-[#a855f7]",
       value: YearExperience,
-      label: "Years & Months of Experience",
+      label: "Experience",
       description: "Continuous learning journey",
       animation: "fade-left",
     },
