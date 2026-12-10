@@ -118,7 +118,7 @@ const AboutPage = () => {
     const storedProjects = JSON.parse(localStorage.getItem("projects") || "[]");
     const storedCertificates = JSON.parse(localStorage.getItem("certificates") || "[]");
     
-    const startDate = new Date(2025, 11, 10);
+    const startDate = new Date(2025, 11, 1);
     const today = new Date();
     let totalMonths = (today.getFullYear() - startDate.getFullYear()) * 12 +
       today.getMonth() - startDate.getMonth();
