@@ -225,14 +225,15 @@ const AboutPage = () => {
               data-aos="fade-right"
               data-aos-duration="1500"
             >
-              I'm a passionate Data Engineer with a strong foundation in Python, SQL, Spark, and Big Data. I specialize in transforming raw datasets into actionable insights using modern data tools and cloud platforms like AWS and Azure. 
+              I'm a Data Engineer at Sparta Global with experience in data engineering and analytics projects within the banking domain. My work has involved building data pipelines, implementing data integration and transformation processes, and developing end-to-end Power BI reports to transform complex data into meaningful business insights. 
+              My technical expertise includes Microsoft Azure services such as Azure Data Factory, Azure Databricks, Azure Functions, and Azure Synapse Analytics, along with PySpark and SQL for data processing, transformation, and analysis. On the analytics side, I have experience in developing interactive Power BI dashboards, data modelling, creating DAX measures, designing reports, and translating business requirements into meaningful visual insights. I also have experience in report validation, data analysis, and presenting key metrics to support informed business decisions.
             </p>
             <p 
               className="text-base sm:text-lg lg:text-xl text-gray-400 leading-relaxed text-justify pb-4 sm:pb-0"
               data-aos="fade-right"
               data-aos-duration="1500"
             >
-              With hands-on experience in building ETL pipelines with Airflow and Spark, I've worked extensively with Hadoop, Kafka, Snowflake, Docker, and Kubernetes—bringing complex business logic to life through efficient SQL and scalable infrastructure.              </p>
+              I enjoy working across the data engineering and analytics lifecycle, from building reliable data pipelines to developing insightful dashboards and reporting solutions. I'm passionate about continuously expanding my knowledge of cloud technologies, data engineering, business intelligence, and analytics.     </p>
 
             <div className="flex flex-col lg:flex-row items-center lg:items-start gap-4 lg:gap-4 lg:px-0 w-full">
               <div className="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
