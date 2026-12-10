@@ -35,7 +35,7 @@ Other useful commands:
 | --- | --- |
 | [`src/main.jsx`](./src/main.jsx) | Browser entry point. Mounts the React application and imports global styles. |
 | [`src/app/App.jsx`](./src/app/App.jsx) | Routes and page composition. `/` renders the portfolio; `/project/:id` loads project details on demand. Also controls the welcome-screen transition and footer. |
-| [`src/pages/`](./src/pages/) | Main page sections. These are composed into the home route by `App.jsx`. |
+| [`src/Pages/`](./src/Pages/) | Main page sections. These are composed into the home route by `App.jsx`. |
 | [`src/components/`](./src/components/) | Reusable visual and behavior components used by pages. |
 | [`src/data/`](./src/data/) | Static content for projects, certificates, technology icons, and work experience. |
 | [`src/utils/`](./src/utils/) | Shared calculations and helper functions. |
@@ -45,11 +45,11 @@ Other useful commands:
 
 | File | Edit this file to change… |
 | --- | --- |
-| [`src/pages/WelcomeScreen.jsx`](./src/pages/WelcomeScreen.jsx) | The opening welcome screen, its text, animation, and how long it appears. |
-| [`src/pages/Home.jsx`](./src/pages/Home.jsx) | Hero title, rotating/typing phrases, description, skill chips, social links, calls to action, and the animated data-pipeline illustration. |
-| [`src/pages/About.jsx`](./src/pages/About.jsx) | About heading and biography, profile image, CV buttons, and the three summary cards. The Experience card reads its duration from the shared date helper. |
-| [`src/pages/Portofolio.jsx`](./src/pages/Portofolio.jsx) | The tabbed Portfolio section and the rendering of Projects, Certificates, Tech Stack, and Experience. The spelling `Portofolio` is retained in the current file and section ID. |
-| [`src/pages/Contact.jsx`](./src/pages/Contact.jsx) | Contact heading/form and the placement of social links and comments. |
+| [`src/Pages/WelcomeScreen.jsx`](./src/Pages/WelcomeScreen.jsx) | The opening welcome screen, its text, animation, and how long it appears. |
+| [`src/Pages/Home.jsx`](./src/Pages/Home.jsx) | Hero title, rotating/typing phrases, description, skill chips, social links, calls to action, and the animated data-pipeline illustration. |
+| [`src/Pages/About.jsx`](./src/Pages/About.jsx) | About heading and biography, profile image, CV buttons, and the three summary cards. The Experience card reads its duration from the shared date helper. |
+| [`src/Pages/Portofolio.jsx`](./src/Pages/Portofolio.jsx) | The tabbed Portfolio section and the rendering of Projects, Certificates, Tech Stack, and Experience. The spelling `Portofolio` is retained in the current file and section ID. |
+| [`src/Pages/Contact.jsx`](./src/Pages/Contact.jsx) | Contact heading/form and the placement of social links and comments. |
 
 ### Reusable components
 
@@ -85,9 +85,9 @@ Other useful commands:
 
 ### Change the hero or About section
 
-- Hero headline, rotating phrases, skill chips, buttons, and illustration: [`src/pages/Home.jsx`](./src/pages/Home.jsx).
-- About copy, profile image, CV actions, and summary-card presentation: [`src/pages/About.jsx`](./src/pages/About.jsx).
-- Welcome-screen wording and timing: [`src/pages/WelcomeScreen.jsx`](./src/pages/WelcomeScreen.jsx).
+- Hero headline, rotating phrases, skill chips, buttons, and illustration: [`src/Pages/Home.jsx`](./src/Pages/Home.jsx).
+- About copy, profile image, CV actions, and summary-card presentation: [`src/Pages/About.jsx`](./src/Pages/About.jsx).
+- Welcome-screen wording and timing: [`src/Pages/WelcomeScreen.jsx`](./src/Pages/WelcomeScreen.jsx).
 - Global colors, fonts, or shared CSS behavior: [`src/styles/index.css`](./src/styles/index.css). Most spacing, responsive layout, and individual component appearance is controlled by Tailwind classes in the relevant JSX file.
 
 ### Add or edit a project
@@ -156,8 +156,8 @@ The current role's displayed duration is calculated dynamically. Keep its start 
 
 - Navigation labels and anchor behavior: [`src/components/Navbar.jsx`](./src/components/Navbar.jsx).
 - Page composition and route paths: [`src/app/App.jsx`](./src/app/App.jsx).
-- Contact form and its content: [`src/pages/Contact.jsx`](./src/pages/Contact.jsx).
-- Social destinations: [`src/components/SocialLinks.jsx`](./src/components/SocialLinks.jsx) and, for the hero social buttons, [`src/pages/Home.jsx`](./src/pages/Home.jsx).
+- Contact form and its content: [`src/Pages/Contact.jsx`](./src/Pages/Contact.jsx).
+- Social destinations: [`src/components/SocialLinks.jsx`](./src/components/SocialLinks.jsx) and, for the hero social buttons, [`src/Pages/Home.jsx`](./src/Pages/Home.jsx).
 - Browser title, SEO/social sharing text, and favicon: [`index.html`](./index.html).
 
 ## Asset path rules
@@ -177,8 +177,8 @@ When moving or renaming an asset, update every matching URL in `src/data/`, page
 
 - `src/data/projects.js` exports `PROJECTS_DATA`.
 - `src/data/portfolio.js` exports `TECH_STACK`, `EXPERIENCES`, and `CERTIFICATES`.
-- `src/pages/Portofolio.jsx` renders these arrays in their corresponding tabs and stores the project/certificate lists in local storage for the About summary counts.
-- `src/pages/About.jsx` uses `getExperienceDuration()` for its Experience summary card.
+- `src/Pages/Portofolio.jsx` renders these arrays in their corresponding tabs and stores the project/certificate lists in local storage for the About summary counts.
+- `src/Pages/About.jsx` uses `getExperienceDuration()` for its Experience summary card.
 - `src/app/App.jsx` defines `/` and `/project/:id`; the project detail component is loaded only when that route is opened.
 
 If a new data item does not appear, check that it was added to the correct exported array, that its asset URL is correct, and that the relevant tab is rendering that array.
