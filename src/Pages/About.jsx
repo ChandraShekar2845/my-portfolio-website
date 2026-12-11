@@ -226,7 +226,7 @@ const AboutPage = () => {
               data-aos="fade-right"
               data-aos-duration="1500"
             >
-              At Sparta Global, I contribute to data engineering and analytics work for HSBC in the banking domain. I build data pipelines, develop data integration and transformation workflows, and create Power BI reports that turn complex data into clear, actionable insights. My toolkit includes Azure Data Factory, Azure Databricks, Azure Functions, Azure Synapse Analytics, PySpark, SQL, and Power BI.
+              At Sparta Global, I contribute to data engineering and analytics work in the banking domain. I build data pipelines, develop data integration and transformation workflows, and create Power BI reports that turn complex data into clear, actionable insights. My toolkit includes Azure Data Factory, Azure Databricks, Azure Functions, Azure Synapse Analytics, PySpark, SQL, and Power BI.
             </p>
             <p 
               className="text-base sm:text-lg lg:text-xl text-gray-400 leading-relaxed text-justify pb-4 sm:pb-0"

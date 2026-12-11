@@ -212,10 +212,14 @@ export default function FullWidthTabs() {
                 color: "#94a3b8",
                 textTransform: "none",
                 transition: "all 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
-                padding: "20px 0",
+                padding: { xs: "8px 4px", sm: "20px 0" },
                 zIndex: 1,
-                margin: "8px",
+                margin: { xs: "4px", sm: "8px" },
                 borderRadius: "12px",
+                minWidth: { xs: 0, sm: "auto" },
+                flex: { xs: "0 0 calc(50% - 8px)", sm: "1 1 0" },
+                maxWidth: { xs: "calc(50% - 8px)", sm: "none" },
+                minHeight: { xs: "64px", sm: "auto" },
                 "&:hover": {
                   color: "#ffffff",
                   backgroundColor: "rgba(139, 92, 246, 0.1)",
@@ -236,8 +240,13 @@ export default function FullWidthTabs() {
               "& .MuiTabs-indicator": {
                 height: 0,
               },
+              "& .MuiTabs-scroller": {
+                height: { xs: "auto", sm: "100%" },
+                overflow: { xs: "visible", sm: "hidden" },
+              },
               "& .MuiTabs-flexContainer": {
                 gap: "8px",
+                flexWrap: { xs: "wrap", sm: "nowrap" },
               },
             }}
           >
