@@ -183,14 +183,14 @@ const AboutPage = () => {
     },
   ], [totalProjects, totalCertificates, YearExperience]);
 
-  const handleCVDownload = (type) => {
-    const confirmed = window.confirm(`Do you want to download the ${type}?`);
+  const handleResumeDownload = () => {
+    const confirmed = window.confirm("Do you want to download my resume?");
     if (confirmed) {
-      const cvLinks = {
-        'Professional Resume': 'https://drive.google.com/file/d/1XcBIu9YVKXpTm9XKOnfOfKMG1tJsw_9E/view?usp=sharing',
-        'ATS Resume': 'https://drive.google.com/file/d/1XcBIu9YVKXpTm9XKOnfOfKMG1tJsw_9E/view?usp=sharing'
-      };
-      window.open(cvLinks[type], '_blank');
+      window.open(
+        'https://drive.google.com/file/d/1XcBIu9YVKXpTm9XKOnfOfKMG1tJsw_9E/view?usp=sharing',
+        '_blank',
+        'noopener,noreferrer'
+      );
     }
   };
 
@@ -237,32 +237,18 @@ const AboutPage = () => {
             </p>
 
             <div className="flex flex-col lg:flex-row items-center lg:items-start gap-4 lg:gap-4 lg:px-0 w-full">
-              <div className="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
+              <div className="flex w-full lg:w-auto">
                 <div className="relative group">
                   <button 
-                    onClick={() => handleCVDownload('Professional Resume')}
+                    onClick={handleResumeDownload}
                     data-aos="fade-up"
                     data-aos-duration="800"
                     className="w-full sm:w-auto px-4 sm:px-6 py-2 sm:py-3 rounded-lg bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-white font-medium transition-all duration-300 hover:scale-105 flex items-center justify-center gap-2 shadow-lg hover:shadow-xl animate-bounce-slow"
                   >
-                    <FileText className="w-4 h-4 sm:w-5 sm:h-5" /> Modern CV
+                    <FileText className="w-4 h-4 sm:w-5 sm:h-5" /> Resume
                   </button>
                   <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-1 bg-gray-900 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">
-                    Download my Modern CV
-                  </div>
-                </div>
-                
-                <div className="relative group">
-                  <button 
-                    onClick={() => handleCVDownload('ATS Resume')}
-                    data-aos="fade-up"
-                    data-aos-duration="1000"
-                    className="w-full sm:w-auto px-4 sm:px-6 py-2 sm:py-3 rounded-lg bg-gradient-to-r from-[#a855f7] to-[#6366f1] text-white font-medium transition-all duration-300 hover:scale-105 flex items-center justify-center gap-2 shadow-lg hover:shadow-xl animate-bounce-slow"
-                  >
-                    <FileText className="w-4 h-4 sm:w-5 sm:h-5" /> ATS CV
-                  </button>
-                  <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-1 bg-gray-900 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">
-                    Download my ATS-friendly CV
+                    Download my resume
                   </div>
                 </div>
               </div>

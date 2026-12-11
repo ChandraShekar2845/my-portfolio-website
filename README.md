@@ -87,7 +87,7 @@ Other useful commands:
 ### Change the hero or About section
 
 - Hero headline, rotating phrases, skill chips, buttons, and illustration: [`src/Pages/Home.jsx`](./src/Pages/Home.jsx).
-- About copy, profile image, CV actions, and summary-card presentation: [`src/Pages/About.jsx`](./src/Pages/About.jsx).
+- About copy, profile image, resume download button, and summary-card presentation: [`src/Pages/About.jsx`](./src/Pages/About.jsx).
 - Welcome-screen wording and timing: [`src/Pages/WelcomeScreen.jsx`](./src/Pages/WelcomeScreen.jsx).
 - Global colors, fonts, or shared CSS behavior: [`src/styles/index.css`](./src/styles/index.css). Most spacing, responsive layout, and individual component appearance is controlled by Tailwind classes in the relevant JSX file.
 
