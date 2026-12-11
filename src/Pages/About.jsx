@@ -237,13 +237,13 @@ const AboutPage = () => {
             </p>
 
             <div className="flex flex-col lg:flex-row items-center lg:items-start gap-4 lg:gap-4 lg:px-0 w-full">
-              <div className="flex w-full lg:w-auto">
-                <div className="relative group">
+              <div className="flex w-full justify-center lg:w-auto lg:justify-start">
+                <div className="relative group w-full max-w-[220px] lg:w-auto">
                   <button 
                     onClick={handleResumeDownload}
                     data-aos="fade-up"
                     data-aos-duration="800"
-                    className="w-full sm:w-auto px-4 sm:px-6 py-2 sm:py-3 rounded-lg bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-white font-medium transition-all duration-300 hover:scale-105 flex items-center justify-center gap-2 shadow-lg hover:shadow-xl animate-bounce-slow"
+                    className="w-full lg:w-auto px-8 py-3 rounded-lg bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-white font-medium transition-all duration-300 hover:scale-105 flex items-center justify-center gap-2 shadow-lg hover:shadow-xl animate-bounce-slow"
                   >
                     <FileText className="w-4 h-4 sm:w-5 sm:h-5" /> Resume
                   </button>

@@ -217,8 +217,8 @@ export default function FullWidthTabs() {
                 margin: { xs: "4px", sm: "8px" },
                 borderRadius: "12px",
                 minWidth: { xs: 0, sm: "auto" },
-                flex: { xs: "0 0 calc(50% - 8px)", sm: "1 1 0" },
-                maxWidth: { xs: "calc(50% - 8px)", sm: "none" },
+                flex: { xs: "0 0 calc(50% - 20px)", sm: "1 1 0" },
+                maxWidth: { xs: "calc(50% - 20px)", sm: "none" },
                 minHeight: { xs: "64px", sm: "auto" },
                 "&:hover": {
                   color: "#ffffff",
@@ -247,6 +247,7 @@ export default function FullWidthTabs() {
               "& .MuiTabs-flexContainer": {
                 gap: "8px",
                 flexWrap: { xs: "wrap", sm: "nowrap" },
+                justifyContent: { xs: "center", sm: "flex-start" },
               },
             }}
           >
